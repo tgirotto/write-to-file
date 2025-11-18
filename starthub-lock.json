@@ -1,0 +1,45 @@
+{
+  "name": "write-to-file",
+  "description": "Write content to a file on the filesystem",
+  "version": "0.0.1",
+  "kind": "wasm",
+  "manifest_version": 1,
+  "repository": "github.com/starthubhq/write-to-file",
+  "license": "MIT",
+  "inputs": [
+    {
+      "name": "path",
+      "type": "string",
+      "required": true,
+      "description": "Absolute path to the file to write"
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "required": true,
+      "description": "Content to write as plain text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "type": "WriteResult",
+      "required": true,
+      "description": "Result of the write operation"
+    }
+  ],
+  "types": {
+    "WriteResult": {
+      "path": "string",
+      "size": "number",
+      "written": "boolean"
+    }
+  },
+  "permissions": {
+    "fs": ["write"]
+  },
+  "mirrors": [
+    "https://api.starthub.so/storage/v1/object/public/artifacts/std/write-to-file/0.0.1/artifact.zip"
+  ]
+}
+
